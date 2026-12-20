@@ -1,0 +1,23 @@
+import yfinance as yf
+import pandas as pd
+
+# Download NIFTY 50 daily data
+nifty = yf.download(
+    "^NSEI",
+    start="2020-01-01",
+    end="2026-010-31",
+    auto_adjust=False,
+    progress=False
+)
+
+# Extract Adjusted Close prices
+nifty_prices = nifty[["Adj Close"]].copy()
+
+# Rename column
+nifty_prices.columns = ["NIFTY50_Price"]
+
+# Save to Excel
+nifty_prices.to_excel("NIFTY50_Daily_Prices.xlsx")
+
+print(nifty_prices.head())
+print("\nNIFTY 50 daily prices downloaded successfully!")

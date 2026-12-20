@@ -1,0 +1,24 @@
+import pandas as pd
+
+# Load the adjusted closing prices Excel file
+adj_close = pd.read_excel(
+    "Adjusted_Close_Prices.xlsx",
+    index_col=0
+)
+
+# Convert the index to datetime
+adj_close.index = pd.to_datetime(adj_close.index)
+
+# Calculate daily percentage returns
+daily_returns = adj_close.pct_change()
+
+# Remove rows where all values are missing
+daily_returns = daily_returns.dropna(how="all")
+
+# Save daily returns to a new Excel file
+daily_returns.to_excel("Daily_Returns.xlsx")
+
+# Display the first 5 rows
+print(daily_returns.head())
+
+print("\nDaily returns calculation completed successfully!")

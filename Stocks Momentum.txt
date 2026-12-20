@@ -1,0 +1,58 @@
+import pandas as pd
+
+# Load adjusted closing prices
+adj_close = pd.read_excel(
+    "Adjusted_Close_Prices.xlsx",
+    index_col=0
+)
+
+# Convert index to datetime
+adj_close.index = pd.to_datetime(adj_close.index)
+
+# Dictionary to store momentum values
+momentum_results = {}
+
+# Calculate 12-1 month momentum
+for portfolio_year in range(2020, 2026):
+
+    # Define the factor formation period
+    start_date = f"{portfolio_year - 1}-01-01"
+    end_date = f"{portfolio_year - 1}-12-01"
+
+    yearly_momentum = {}
+
+    # Calculate momentum stock by stock
+    for stock in adj_close.columns:
+
+        # Get valid prices within the lookback period
+        stock_prices = adj_close.loc[
+            (adj_close.index >= start_date) &
+            (adj_close.index <= end_date),
+            stock
+        ].dropna()
+
+        # Calculate momentum only if sufficient data exists
+        if len(stock_prices) > 0:
+
+            start_price = stock_prices.iloc[0]
+            end_price = stock_prices.iloc[-1]
+
+            momentum = (end_price / start_price) - 1
+
+            yearly_momentum[stock] = momentum
+
+        else:
+            # Insufficient data
+            yearly_momentum[stock] = None
+
+    momentum_results[portfolio_year] = yearly_momentum
+
+
+# Convert results into DataFrame
+momentum_df = pd.DataFrame(momentum_results)
+
+# Save to Excel
+momentum_df.to_excel("momentum.xlsx")
+
+# Display results
+print(momentum_df)

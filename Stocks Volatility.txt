@@ -1,0 +1,56 @@
+import pandas as pd
+import numpy as np
+
+# Load daily returns
+daily_returns = pd.read_excel(
+    "Daily_Returns.xlsx",
+    index_col=0
+)
+
+# Convert index to datetime
+daily_returns.index = pd.to_datetime(daily_returns.index)
+
+# Ensure data is sorted by date
+daily_returns = daily_returns.sort_index()
+
+# Number of trading days in one year
+window = 252
+
+# Calculate 252-day rolling standard deviation
+rolling_daily_volatility = daily_returns.rolling(
+    window=window,
+    min_periods=window
+).std()
+
+# Annualize the rolling volatility
+annualized_rolling_volatility = (
+    rolling_daily_volatility * np.sqrt(252)
+)
+
+# Dictionary to store year-end volatility
+volatility_results = {}
+
+# Extract the last available rolling volatility for each year
+for year in range(2020, 2026):
+
+    # Select volatility observations for that year
+    yearly_volatility = annualized_rolling_volatility[
+        annualized_rolling_volatility.index.year == year
+    ]
+
+    # Take the last available observation for each stock
+    if not yearly_volatility.empty:
+        volatility_results[year] = yearly_volatility.iloc[-1]
+
+# Convert to DataFrame
+volatility_df = pd.DataFrame(volatility_results)
+
+# Save to Excel
+volatility_df.to_excel(
+    "Volatility.xlsx"
+)
+
+# Display results
+print(volatility_df)
+
+print("\nRolling realized volatility calculation completed successfully!")

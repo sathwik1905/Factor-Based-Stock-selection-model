@@ -1,0 +1,36 @@
+import yfinance as yf
+import pandas as pd
+
+# Download NIFTY 50 data from Jan 1 to July 31, 2026
+nifty = yf.download(
+    "^NSEI",
+    start="2020-01-01",
+    end="2026-10-31",
+    auto_adjust=False,
+    progress=False
+)
+
+# Extract Adjusted Close price
+nifty_prices = nifty[["Adj Close"]].copy()
+
+# Rename column
+nifty_prices.columns = ["NIFTY50_Adjusted_Close"]
+
+# Calculate daily returns
+nifty_returns = nifty_prices.pct_change()
+
+# Rename return column
+nifty_returns.columns = ["NIFTY50_Daily_Return"]
+
+# Remove the first row because there is no previous-day price
+nifty_returns = nifty_returns.dropna()
+
+# Save to Excel
+nifty_returns.to_excel("NIFTY50_Daily_Returns.xlsx")
+
+# Display data
+print(nifty_returns.head())
+print("\nLast few observations:")
+print(nifty_returns.tail())
+
+print("\nNIFTY 50 daily returns calculated and saved successfully!")
