@@ -1,0 +1,93 @@
+import yfinance as yf
+import pandas as pd
+
+# Updated stock universe
+tickers = [
+"ADANIENT.NS",    # 1
+"ADANIPORTS.NS",  # 2
+"APOLLOHOSP.NS",  # 3
+"ASIANPAINT.NS",  # 4
+"AXISBANK.NS",    # 5
+"BAJAJ-AUTO.NS",  # 6
+"BAJAJFINSV.NS",  # 7
+"BAJFINANCE.NS",  # 8
+"BEL.NS",         # 9
+"BHARTIARTL.NS",  # 10
+"BPCL.NS",        # 11
+"BRITANNIA.NS",   # 12
+"CIPLA.NS",       # 13
+"COALINDIA.NS",   # 14
+"DIVISLAB.NS",    # 15
+"DRREDDY.NS",     # 16
+"EICHERMOT.NS",   # 17
+"ETERNAL.NS",     # 18
+"GAIL.NS",        # 19
+"GRASIM.NS",      # 20
+"HCLTECH.NS",     # 21
+"HDFC.NS",        # 22
+"HDFCBANK.NS",    # 23
+"HDFCLIFE.NS",    # 24
+"HEROMOTOCO.NS",  # 25
+"HINDALCO.NS",    # 26
+"HINDPETRO.NS",   # 27
+"HINDUNILVR.NS",  # 28
+"IBULHSGFIN.NS",  # 29
+"ICICIBANK.NS",   # 30
+"INDIGO.NS",      # 31
+"INDUSINDBK.NS",  # 32
+"INFRATEL.NS",    # 33
+"INFY.NS",        # 34
+"IOC.NS",         # 35
+"ITC.NS",         # 36
+"JIOFIN.NS",      # 37
+"JSWSTEEL.NS",    # 38
+"KOTAKBANK.NS",   # 39
+"LT.NS",          # 40
+"LTIM.NS",        # 41
+"LUPIN.NS",       # 42
+"M&M.NS",         # 43
+"MARUTI.NS",      # 44
+"MAXHEALTH.NS",   # 45
+"NESTLEIND.NS",   # 46
+"NTPC.NS",        # 47
+"ONGC.NS",        # 48
+"POWERGRID.NS",   # 49
+"RELIANCE.NS",    # 50
+"SBILIFE.NS",     # 51
+"SBIN.NS",        # 52
+"SHREECEM.NS",    # 53
+"SHRIRAMFIN.NS",  # 54
+"SUNPHARMA.NS",   # 55
+"TATACONSUM.NS",  # 56
+"TATAMOTORS.NS",  # 57
+"TATASTEEL.NS",   # 58
+"TCS.NS",         # 59
+"TECHM.NS",       # 60
+"TITAN.NS",       # 61
+"TMPV.NS",        # 62
+"TRENT.NS",       # 63
+"ULTRACEMCO.NS",  # 64
+"UPL.NS",         # 65
+"VEDL.NS",        # 66
+"WIPRO.NS",       # 67
+"YESBANK.NS",     # 68
+"ZEEL.NS",        # 69
+]
+
+# Download stock data
+data = yf.download(
+    tickers,
+    start="2018-01-01",
+    end="2026-10-31",
+    auto_adjust=False,
+    progress=False
+)
+
+# Extract Adjusted Close prices
+adj_close = data["Adj Close"]
+
+# Save to Excel
+adj_close.to_excel("Adjusted_Close_Prices.xlsx")
+
+# Display first few rows
+print(adj_close.head())
